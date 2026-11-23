@@ -1,0 +1,6 @@
+# Read by Cloudflare Pages: permanent redirects for pages removed in the November 2026 update.
+/services       /#buy  301
+/services/      /#buy  301
+/brand          /      301
+/brand/         /      301
+/m365/*         /#buy  301

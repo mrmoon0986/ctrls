@@ -4,24 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Making controls work · ISO 27001, SOC 2, PCI DSS</title>
-<meta name="description" content="ISO 27001, SOC 2 and PCI DSS run end to end: controls designed around how your company works, put in place, evidenced, and taken through the audit. CISM, ex PwC.">
+<meta name="description" content="ISO 27001, SOC 2 and PCI DSS, run end to end and kept running: controls that fit how your company works, evidenced and taken through every audit. CISM, ex PwC.">
 <meta property="og:title" content="Making controls work">
-<meta property="og:description" content="Policies are the easy part. Controls designed around how your company already works, put in place, evidenced, and taken through the audit.">
+<meta property="og:description" content="Policies are the easy part. Controls designed around how your company already works, put in place, evidenced, taken through the audit and kept running after it.">
+<meta property="og:site_name" content="ctrls.report">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ctrls.report/">
 <meta property="og:image" content="https://ctrls.report/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Making controls work: ISO 27001, SOC 2 and PCI DSS, run end to end and kept running">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Making controls work">
 <meta name="twitter:description" content="Controls designed around how your company works, put in place, evidenced, and taken through the audit.">
 <meta name="twitter:image" content="https://ctrls.report/og.png">
 <link rel="canonical" href="https://ctrls.report/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<!-- ВОССТАНОВИТЬ: строки с favicon / apple-touch-icon из папки brand,
-     скопировав их из предыдущего коммита index.html -->
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 
 <style>
 :root{
@@ -93,13 +97,12 @@ p{margin:0 0 18px}
   background:rgba(229,232,233,.94);backdrop-filter:blur(6px)}
 .top__in{max-width:var(--maxw);margin:0 auto;padding:14px 28px;
   display:flex;align-items:center;gap:26px}
-.brand{font-family:var(--mono);font-weight:400;font-size:12px;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--slate);
-  text-decoration:none;margin-right:auto}
+.brand{font-family:var(--display);font-weight:800;font-size:17px;
+  letter-spacing:-.01em;color:var(--ink);text-decoration:none;margin-right:auto}
 .top a.nav{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;
   color:var(--slate);text-decoration:none}
 .top a.nav:hover{color:var(--ink)}
-@media(max-width:860px){.top a.nav{display:none}}
+@media(max-width:860px){.top a.nav:not(.nav--cta){display:none}}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-block;font-family:var(--display);font-weight:600;font-size:15px;
@@ -263,11 +266,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pencil-red);outline
 
 <header class="top">
   <div class="top__in">
-    <span class="brand">ISO 27001 · SOC 2 · PCI DSS</span>
+    <a class="brand" href="/">ctrls.report</a>
     <a class="nav" href="#why">Why you're here</a>
     <a class="nav" href="#who">Who I am</a>
     <a class="nav" href="#buy">What you get</a>
-    <a class="nav" href="#contact">Get in touch →</a>
+    <a class="nav nav--cta" href="#contact">Get in touch →</a>
   </div>
 </header>
 
@@ -278,7 +281,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pencil-red);outline
       <div>
         <p class="eyebrow">Certification, run end to end</p>
         <h1>Making controls work</h1>
-        <p class="lede">Policies are the easy part. The work is designing controls that fit how your company already operates, putting them in place, gathering the evidence, and dealing with the auditor. I do all four, and I stay accountable through to the certificate.</p>
+        <p class="lede">Policies are the easy part. The work is designing controls that fit how your company already operates, putting them in place, gathering the evidence, and dealing with the auditor. I do all four. I stay accountable through to the certificate or report, and through every audit after it if you keep me on.</p>
         <div class="btns">
           <a class="btn" href="#contact">Talk about your certification →</a>
           <a class="btn btn--ghost" href="#buy">See what's on offer</a>
@@ -287,7 +290,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pencil-red);outline
         <div class="cred">
           <div>
             <span class="cred__k">Credentials</span>
-            <p class="cred__v"><b>CISM</b> · hundreds of engagements, first at <b>PwC</b>, then inside the businesses</p>
+            <p class="cred__v"><b>CISM</b> · 18 years in IT audit, 12 at Big 4 · first at <b>PwC</b>, then inside the businesses</p>
           </div>
           <div>
             <span class="cred__k">Sectors</span>
@@ -317,6 +320,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pencil-red);outline
           <div><span>Follow ups</span><b>Auditor's questions come to me</b></div>
           <div><span>Your side</span><b>One sponsor who opens doors</b></div>
           <div><span>Reviewed by</span><b>Your auditor, independently</b></div>
+          <div><span>Year two</span><b>Kept running, not rebuilt</b></div>
         </div>
 
         <div class="wp__lbl">Opinion</div>
@@ -399,12 +403,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pencil-red);outline
     <div class="ref"><b>C</b>Services <span class="tick">✓</span></div>
     <div>
       <h2>What you can buy</h2>
-      <p class="lede" style="margin-top:20px">Three ways in. Fixed price agreed before anything starts.</p>
+      <p class="lede" style="margin-top:20px">Four ways in. Every price fixed and agreed before anything starts.</p>
 
       <div class="offer offer--lead">
         <p class="offer__tag">End to end · accountable for the outcome</p>
         <h3>Turnkey compliance</h3>
-        <p>You need the certificate. Not a folder of policies, not a gap report, not advice. I take the whole programme from wherever you are now through to the auditor signing off, and I stay accountable for it the entire way.</p>
+        <p>You need the certificate or the SOC 2 report. Not a folder of policies, not a gap assessment, not advice. I take the whole programme from wherever you are now through to the auditor signing off, and I stay accountable for it the entire way.</p>
         <ul class="ticks">
           <li><strong>The processes get built, not just described.</strong> Controls designed around how your teams already work, then implemented.</li>
           <li><strong>The evidence gets collected.</strong> I chase the screenshots, exports and approvals, including from teams and systems I have no access to.</li>
@@ -418,6 +422,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pencil-red);outline
       </div>
 
       <p class="note">Advisory work is cheap to sell and easy to walk away from. This is the opposite arrangement: a fixed scope, a named date, and my name on the outcome. If the audit turns up something unexpected, it is my problem to solve.</p>
+
+      <div class="offer offer--lead">
+        <p class="offer__tag">After the first audit · fixed monthly fee</p>
+        <h3>Ongoing compliance</h3>
+        <p>The first audit starts the cycle. Surveillance audits, SOC 2 Type 2 periods, recertification and the annual PCI DSS assessment all test whether the controls kept running all year, not whether they existed on the day. I run that year with you, so every audit after the first is routine rather than a scramble.</p>
+        <ul class="ticks">
+          <li><strong>Controls operated on schedule.</strong> Access reviews, risk assessment, supplier reviews and policy updates happen when they should, not the week before fieldwork.</li>
+          <li><strong>Evidence gathered as the year goes,</strong> from the systems and people that produce it. Nothing reconstructed the month before the audit.</li>
+          <li><strong>Every audit cycle handled.</strong> Requests, walkthroughs, follow ups and findings closed, the same way as the first time.</li>
+          <li><strong>New frameworks built on what you already run.</strong> Adding SOC 2 to ISO 27001, or PCI DSS to either, reuses your controls instead of starting again.</li>
+        </ul>
+        <div class="offer__ft">
+          <a class="btn" href="#contact">Talk about keeping it running →</a>
+          <span class="offer__price">ISO 27001 surveillance · SOC 2 Type 2 · PCI DSS annual assessment — fixed monthly fee, agreed up front</span>
+        </div>
+      </div>
+
+      <p class="note">Year two is where programmes usually slip: the consultant has gone, the controls quietly stop running, and the next audit is how anyone finds out. This arrangement exists so that it does not happen.</p>
 
       <div class="offer">
         <p class="offer__tag">Most requested · fixed price</p>
@@ -464,17 +486,53 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pencil-red);outline
       <div class="steps">
         <div><div><h3>You tell me what's going on</h3><p>Thirty minutes, no charge. The environment, the deadline, who is asking for the certificate. I tell you straight if it isn't worth doing.</p></div></div>
         <div><div><h3>You get a plan and a price, in writing</h3><p>Scope, milestones, what I need from your side, dates and cost. Nothing open ended, and no invoice that grows on its own.</p></div></div>
-        <div><div><h3>I run it, you get the certificate</h3><p>Controls built, evidence gathered, auditor handled. You hear from me on progress, not on every request I could have chased myself.</p></div></div>
+        <div><div><h3>I run it, you get the certificate or report</h3><p>Controls built, evidence gathered, auditor handled. You hear from me on progress, not on every request I could have chased myself.</p></div></div>
+        <div><div><h3>If you keep me on, it stays that way</h3><p>Controls operated on schedule, evidence gathered through the year, each audit cycle handled. One fixed monthly fee.</p></div></div>
       </div>
       <p class="note">On a turnkey programme I need one sponsor inside your organisation who can open doors. Everything else I can carry.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ E — DELIVERABLE ============ -->
+<!-- ============ E — WORKSPACE ============ -->
+<section class="band" id="workspace">
+  <div class="band__inner">
+    <div class="ref"><b>E</b>Workspace <span class="tick">✓</span></div>
+    <div>
+      <h2>Agents do the legwork. Judgement stays human.</h2>
+      <p class="lede" style="margin-top:20px">Every programme runs in one compliance workspace: controls, risks, policies, evidence and the auditor's requests in one place, instead of spread across email and spreadsheets. It is part of the service, not another licence to buy.</p>
+
+      <div class="blocks">
+        <div>
+          <h3>What the agents do</h3>
+          <p>The routine that eats most of a compliance year, done the same way every time.</p>
+          <ul>
+            <li>Fit the control set to your stack and your industry</li>
+            <li>Spell out the evidence each control needs, system by system</li>
+            <li>Map one control to every framework it satisfies</li>
+            <li>Check evidence as it comes in, before anyone relies on it</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What stays with me</h3>
+          <p>Anything that needs judgement, or that your auditor will rely on.</p>
+          <ul>
+            <li>Scope and risk decisions</li>
+            <li>Exceptions, compensating controls and findings</li>
+            <li>Sign-off before anything reaches your auditor</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note">Nothing is generated to look like evidence. Evidence comes from your systems and your people, or it does not count.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F — DELIVERABLE ============ -->
 <section class="band" id="deliverable">
   <div class="band__inner">
-    <div class="ref"><b>E</b>Deliverable <span class="tick">✓</span></div>
+    <div class="ref"><b>F</b>Deliverable <span class="tick">✓</span></div>
     <div>
       <h2>Your board reads page one. Your engineers read the rest.</h2>
       <p class="lede" style="margin-top:20px">Every finding is written up, ranked, and paired with the change that closes it, rather than pasted in as a tool export. A sanitised sample is available on request.</p>
@@ -490,10 +548,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pencil-red);outline
   </div>
 </section>
 
-<!-- ============ F — WORKED EXAMPLES ============ -->
+<!-- ============ G — WORKED EXAMPLES ============ -->
 <section class="band" id="example">
   <div class="band__inner">
-    <div class="ref"><b>F</b>Example <span class="tick">✓</span></div>
+    <div class="ref"><b>G</b>Example <span class="tick">✓</span></div>
     <div>
       <h2 class="wide">Controls, start to finish</h2>
       <p class="lede" style="margin-top:20px">Two controls taken end to end, at the same depth a programme gets. Free to read, no signup.</p>
@@ -510,15 +568,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pencil-red);outline
   </div>
 </section>
 
-<!-- ============ G — CONTACT ============ -->
+<!-- ============ H — CONTACT ============ -->
 <section class="band" id="contact">
   <div class="band__inner">
-    <div class="ref"><b>G</b>Contact <span class="tick">✓</span></div>
+    <div class="ref"><b>H</b>Contact <span class="tick">✓</span></div>
     <div>
       <h2 class="wide">Not sure which one you need?</h2>
       <p class="lede" style="margin-top:20px">Tell me the situation in a couple of lines. If it's not something I should be doing, I'll say so and point you somewhere better.</p>
       <div class="btns">
-        <a class="btn" href="https://tally.so/r/J9ZMPd?service=general">Get in touch →</a>
+        <a class="btn" href="mailto:hello@ctrls.report?subject=Enquiry%20via%20ctrls.report">Email hello@ctrls.report →</a>
       </div>
       <p class="tags">Thirty minutes · no charge · no obligation</p>
     </div>
@@ -527,32 +585,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pencil-red);outline
 
 <footer class="foot">
   <div class="foot__in">
-    <div class="foot__brand">Making controls work<span>Certification run end to end</span></div>
+    <div class="foot__brand">Making controls work<span>Certification run end to end, then kept running</span></div>
     <a href="#buy">Services</a>
     <a href="privileged-access/">Privileged access</a>
     <a href="segregation-of-duties/">Segregation of duties</a>
-    <a href="https://tally.so/r/J9ZMPd?service=general">Get in touch</a>
+    <a href="#contact">Get in touch</a>
+    <a href="/privacy/">Privacy</a>
     <div class="signoff">CISM · ISO 27001 · SOC 2 · PCI DSS · EMEA and US owned groups</div>
   </div>
 </footer>
 
-<script>
-(function(){
-  var refs=document.querySelectorAll('.ref');
-  if(!('IntersectionObserver' in window)){
-    refs.forEach(function(r){r.classList.add('is-seen')});return;
-  }
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add('is-seen');io.unobserve(e.target)}
-    });
-  },{rootMargin:'0px 0px -20% 0px'});
-  refs.forEach(function(r){io.observe(r)});
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 
-<!-- Cloudflare Web Analytics -->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;4c80b6d945b04f21bc9874e86b1cb3dd&quot;}"></script>
 
 </body>
 </html>
