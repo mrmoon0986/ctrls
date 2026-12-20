@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nobody should have standing access to production · worked example</title>
 <meta name="description" content="Privileged access to production: what a working control looks like, how it gets tested, and the five places it tends to break. One control, end to end.">
+<meta name="theme-color" content="#10202E">
 <meta property="og:title" content="Nobody should have standing access to production. Including you.">
 <meta property="og:description" content="The finding that turns up in almost every audit, and the one enterprise customers ask about first. What a working version looks like and how it gets tested.">
 <meta property="og:type" content="article">
@@ -25,156 +26,34 @@
 <link rel="preload" href="/assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-
-<style>
-:root{
-  --paper:#E5E8E9;
-  --paper-2:#EEF0F1;
-  --ink:#0F1A21;
-  --slate:#66757E;
-  --rule:#C3CBCE;
-  --pencil:#2C6E49;
-  --pencil-red:#9E2B1E;
-
-  --display:'Archivo',system-ui,sans-serif;
-  --body:'Newsreader',Georgia,serif;
-  --mono:'IBM Plex Mono',ui-monospace,monospace;
-
-  --rail:132px;
-  --maxw:1120px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
-  font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-
-.band{position:relative;border-top:1px solid var(--rule)}
-.band__inner{max-width:var(--maxw);margin:0 auto;padding:72px 28px 80px;
-  display:grid;grid-template-columns:var(--rail) 1fr;gap:0 40px}
-.ref{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--slate);
-  white-space:nowrap;text-transform:uppercase;position:sticky;top:26px;align-self:start}
-.ref b{display:block;font-family:var(--display);font-weight:800;font-size:34px;
-  letter-spacing:-.01em;color:var(--ink);line-height:1;margin-bottom:8px}
-.ref .tick{color:var(--pencil);font-size:15px;display:inline-block;
-  opacity:0;transform:translateY(4px);transition:opacity .5s ease,transform .5s ease}
-.ref.is-seen .tick{opacity:1;transform:none}
-
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
-h2{font-size:clamp(28px,3.2vw,42px);max-width:19ch}
-h2.wide{max-width:none}
-h3{font-size:20px;letter-spacing:-.01em;line-height:1.2}
-p{margin:0 0 18px}
-.lede{font-size:clamp(19px,1.5vw,22px);max-width:64ch;color:#22323C}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--slate);margin:0 0 20px}
-.note{font-family:var(--mono);font-size:13px;line-height:1.65;color:var(--slate);
-  max-width:none;margin:26px 0 0;border-top:1px solid var(--rule);padding-top:16px}
-
-.top{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:40;
-  background:rgba(229,232,233,.94);backdrop-filter:blur(6px)}
-.top__in{max-width:var(--maxw);margin:0 auto;padding:14px 28px;
-  display:flex;align-items:center;gap:26px}
-.brand{font-family:var(--display);font-weight:800;font-size:17px;
-  letter-spacing:-.01em;color:var(--ink);text-decoration:none;margin-right:auto}
-.top a.nav{font-family:var(--mono);font-size:12.5px;color:var(--slate);text-decoration:none}
-.top a.nav:hover{color:var(--ink)}
-
-.btn{display:inline-block;font-family:var(--display);font-weight:600;font-size:15px;
-  text-decoration:none;padding:13px 22px;border:1px solid var(--ink);border-radius:2px;
-  background:var(--ink);color:var(--paper-2);transition:background .18s,color .18s}
-.btn:hover{background:var(--pencil);border-color:var(--pencil)}
-.btn--ghost{background:transparent;color:var(--ink)}
-.btn--ghost:hover{background:var(--ink);color:var(--paper-2)}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-a:focus-visible{outline:2px solid var(--pencil-red);outline-offset:3px}
-
-.hero{border-bottom:1px solid var(--rule);padding:60px 0 62px}
-.hero h1{font-size:clamp(34px,4.9vw,60px);max-width:19ch}
-.hero .lede{margin-top:26px}
-.tags{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--slate);
-  text-transform:uppercase;border-top:1px solid var(--rule);margin-top:38px;padding-top:18px}
-
-.ticks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px}
-.ticks li{position:relative;padding-left:32px;max-width:66ch}
-.ticks li::before{content:"✓";position:absolute;left:0;top:1px;
-  font-family:var(--mono);color:var(--pencil);font-size:15px}
-.ticks strong{font-weight:500}
-
-.crosses{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px}
-.crosses li{position:relative;padding-left:32px;max-width:66ch}
-.crosses li::before{content:"✕";position:absolute;left:0;top:2px;
-  font-family:var(--mono);color:var(--pencil-red);font-size:14px}
-.crosses strong{font-weight:500}
-
-.blocks{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);
-  border-radius:2px;margin-top:34px}
-.blocks>div{background:var(--paper);padding:28px 30px}
-.blocks h3{margin-bottom:12px}
-.blocks p{font-size:17.5px;max-width:70ch;margin-bottom:0}
-
-.matrix{width:100%;border-collapse:collapse;margin-top:30px;
-  font-family:var(--mono);font-size:12px;background:var(--paper-2)}
-.matrix th,.matrix td{border:1px solid var(--rule);padding:9px 10px;text-align:left}
-.matrix th{font-weight:500;letter-spacing:.04em;text-transform:uppercase;
-  font-size:10.5px;color:var(--slate)}
-.matrix td.no{color:var(--pencil-red);font-weight:500;white-space:nowrap}
-.matrix td.ok{color:var(--pencil);font-weight:500;white-space:nowrap}
-.scroller{overflow-x:auto}
-
-.steps{counter-reset:s;margin-top:30px;border-top:1px solid var(--rule)}
-.steps>div{display:grid;grid-template-columns:64px 1fr;gap:24px;
-  padding:24px 0;border-bottom:1px solid var(--rule)}
-.steps>div::before{counter-increment:s;content:counter(s,decimal-leading-zero);
-  font-family:var(--display);font-weight:800;font-size:26px;color:var(--pencil)}
-.steps p{margin:8px 0 0;font-size:17.5px;max-width:66ch}
-.verdict{font-family:var(--mono);font-size:12.5px;color:var(--slate);margin-top:12px;line-height:1.7}
-.verdict b{color:var(--pencil);font-weight:500}
-.verdict i{color:var(--pencil-red);font-style:normal;font-weight:500}
-
-.doc{font-family:var(--mono);font-size:13px;list-style:none;margin:28px 0 0;padding:0;
-  border-top:1px solid var(--rule)}
-.doc li{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid var(--rule);max-width:78ch}
-.doc li b{color:var(--slate);font-weight:400;min-width:28px}
-
-.cta{border:2px solid var(--ink);border-radius:2px;background:var(--paper-2);
-  padding:34px;margin-top:32px}
-.cta h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:14px;max-width:26ch}
-
-.foot{border-top:1px solid var(--ink);background:var(--paper-2)}
-.foot__in{max-width:var(--maxw);margin:0 auto;padding:40px 28px;
-  display:flex;flex-wrap:wrap;gap:26px;align-items:flex-end}
-.foot__brand{font-family:var(--display);font-weight:800;font-size:17px;margin-right:auto}
-.foot__brand span{display:block;font-family:var(--mono);font-weight:400;font-size:12px;
-  color:var(--slate);letter-spacing:.06em;margin-top:6px;text-transform:uppercase}
-.foot a{font-family:var(--mono);font-size:12.5px;color:var(--slate);text-decoration:none}
-.foot a:hover{color:var(--ink)}
-
-@media(max-width:860px){
-  .band__inner{grid-template-columns:1fr;gap:0;padding:50px 24px 56px}
-  .ref{position:static;display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
-  .ref b{font-size:22px;margin:0}
-  body{font-size:18px}
-  .top a.nav:not(.nav--cta){display:none}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .ref .tick{opacity:1;transform:none;transition:none}
-}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="top__in">
-    <a class="brand" href="/">ctrls.report</a>
-    <a class="nav" href="/#buy">← Back to services</a>
-    <a class="nav nav--cta" href="/#contact">Get in touch →</a>
+    <a class="brand" href="/">ctrls<span>.report</span></a>
+    <nav aria-label="Primary">
+      <ul class="navlist">
+        <li><a class="nav" href="/#buy">Back to services</a></li>
+        <li><a class="nav" href="/segregation-of-duties/">Segregation of duties</a></li>
+        <li><a class="nav-cta" href="/#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu__panel">
+        <a href="/#buy">Back to services</a>
+        <a href="/segregation-of-duties/">Segregation of duties</a>
+        <a href="/#contact">Get in touch</a>
+      </div>
+    </details>
   </div>
 </header>
 
-<section class="hero">
+<main id="main">
+<section class="page-hero">
   <div class="wrap">
     <p class="eyebrow">Worked example · one control, end to end</p>
     <h1>Nobody should have standing access to production. Including you.</h1>
@@ -183,13 +62,12 @@ a:focus-visible{outline:2px solid var(--pencil-red);outline-offset:3px}
   </div>
 </section>
 
-<!-- A -->
 <section class="band">
   <div class="band__inner">
-    <div class="ref"><b>A</b>Situation <span class="tick">✓</span></div>
+    <div class="ref"><b>A</b>Situation <span class="tick" aria-hidden="true">✓</span></div>
     <div>
       <h2 class="wide">Why almost everybody fails this one</h2>
-      <p class="lede" style="margin-top:20px">Standing privilege is not a security failure so much as an operational habit. It gets granted because somebody needed it at 2am, and then nothing happens to take it back.</p>
+      <p class="lede mt-lg">Standing privilege is not a security failure so much as an operational habit. It gets granted because somebody needed it at 2am, and then nothing happens to take it back.</p>
       <ul class="crosses">
         <li><strong>The founders and the first engineers have full rights</strong> because there was nobody else to grant them to. The company has forty people now and the access has never been revisited.</li>
         <li><strong>Elevated rights were granted "temporarily"</strong> during an incident, a migration or a launch. Temporary has no expiry unless somebody builds one.</li>
@@ -202,13 +80,12 @@ a:focus-visible{outline:2px solid var(--pencil-red);outline-offset:3px}
   </div>
 </section>
 
-<!-- B -->
-<section class="band">
+<section class="band band--paper">
   <div class="band__inner">
-    <div class="ref"><b>B</b>The control <span class="tick">✓</span></div>
+    <div class="ref"><b>B</b>The control <span class="tick" aria-hidden="true">✓</span></div>
     <div>
       <h2 class="wide">What a working version looks like</h2>
-      <p class="lede" style="margin-top:20px">The aim is not to take privilege away. It is to make privilege temporary, requested, logged and reviewed — so that having it is an event rather than a property of a person.</p>
+      <p class="lede mt-lg">The aim is not to take privilege away. It is to make privilege temporary, requested, logged and reviewed — so that having it is an event rather than a property of a person.</p>
 
       <div class="blocks">
         <div>
@@ -240,13 +117,12 @@ a:focus-visible{outline:2px solid var(--pencil-red);outline-offset:3px}
   </div>
 </section>
 
-<!-- C -->
 <section class="band">
   <div class="band__inner">
-    <div class="ref"><b>C</b>Tiers <span class="tick">✓</span></div>
+    <div class="ref"><b>C</b>Tiers <span class="tick" aria-hidden="true">✓</span></div>
     <div>
       <h2 class="wide">Not all privilege is the same</h2>
-      <p class="lede" style="margin-top:20px">Treating every elevated right identically is what makes these controls painful. Sorting them into tiers is what makes the control survive contact with an engineering team.</p>
+      <p class="lede mt-lg">Treating every elevated right identically is what makes these controls painful. Sorting them into tiers is what makes the control survive contact with an engineering team.</p>
 
       <div class="scroller">
         <table class="matrix">
@@ -293,13 +169,12 @@ a:focus-visible{outline:2px solid var(--pencil-red);outline-offset:3px}
   </div>
 </section>
 
-<!-- D -->
-<section class="band">
+<section class="band band--paper">
   <div class="band__inner">
-    <div class="ref"><b>D</b>The test <span class="tick">✓</span></div>
+    <div class="ref"><b>D</b>The test <span class="tick" aria-hidden="true">✓</span></div>
     <div>
       <h2 class="wide">How it gets tested</h2>
-      <p class="lede" style="margin-top:20px">Four moves. The first one is where most companies come apart, and it happens before anybody looks at the control itself.</p>
+      <p class="lede mt-lg">Four moves. The first one is where most companies come apart, and it happens before anybody looks at the control itself.</p>
 
       <div class="steps">
         <div><div>
@@ -329,13 +204,12 @@ a:focus-visible{outline:2px solid var(--pencil-red);outline-offset:3px}
   </div>
 </section>
 
-<!-- E -->
 <section class="band">
   <div class="band__inner">
-    <div class="ref"><b>E</b>Evidence <span class="tick">✓</span></div>
+    <div class="ref"><b>E</b>Evidence <span class="tick" aria-hidden="true">✓</span></div>
     <div>
       <h2 class="wide">What makes evidence hold up</h2>
-      <p class="lede" style="margin-top:20px">Evidence gathered in good faith is often accurate and still unusable. Four questions decide whether it stands.</p>
+      <p class="lede mt-lg">Evidence gathered in good faith is often accurate and still unusable. Four questions decide whether it stands.</p>
       <ul class="doc">
         <li><b>01</b><span><strong>Timestamped.</strong> Capture date and time in UTC, with the on-screen clock in the image where possible.</span></li>
         <li><b>02</b><span><strong>Source-attributable.</strong> Which system, which account, which export or query produced it.</span></li>
@@ -347,10 +221,9 @@ a:focus-visible{outline:2px solid var(--pencil-red);outline-offset:3px}
   </div>
 </section>
 
-<!-- F -->
-<section class="band">
+<section class="band band--paper">
   <div class="band__inner">
-    <div class="ref"><b>F</b>Breaks <span class="tick">✓</span></div>
+    <div class="ref"><b>F</b>Breaks <span class="tick" aria-hidden="true">✓</span></div>
     <div>
       <h2 class="wide">Where it usually goes wrong</h2>
       <ul class="crosses">
@@ -365,13 +238,12 @@ a:focus-visible{outline:2px solid var(--pencil-red);outline-offset:3px}
   </div>
 </section>
 
-<!-- G -->
 <section class="band">
   <div class="band__inner">
-    <div class="ref"><b>G</b>Next step <span class="tick">✓</span></div>
+    <div class="ref"><b>G</b>Next step <span class="tick" aria-hidden="true">✓</span></div>
     <div>
       <h2 class="wide">One control. A certification is around a hundred.</h2>
-      <p class="lede" style="margin-top:20px">The depth above is the depth a whole programme gets. On a turnkey engagement I design the controls around how your company already works, put them in place, gather the evidence, and handle the auditor.</p>
+      <p class="lede mt-lg">The depth above is the depth a whole programme gets. On a turnkey engagement I design the controls around how your company already works, put them in place, gather the evidence, and handle the auditor.</p>
       <div class="cta">
         <h3>Making controls work, then certifying them</h3>
         <p>Tell me the situation in a couple of lines: the environment, the deadline, and who is asking for the certificate. Thirty minutes, no charge. If it is not something I should be doing, I will say so.</p>
@@ -383,11 +255,13 @@ a:focus-visible{outline:2px solid var(--pencil-red);outline-offset:3px}
     </div>
   </div>
 </section>
+</main>
 
 <footer class="foot">
   <div class="foot__in">
     <div class="foot__brand">Making controls work<span>Privileged access · worked example</span></div>
     <a href="/#buy">Services</a>
+    <a href="/vendor-report-review/">Vendor reports</a>
     <a href="/segregation-of-duties/">Segregation of duties</a>
     <a href="/#contact">Get in touch</a>
     <a href="/privacy/">Privacy</a>
@@ -395,7 +269,5 @@ a:focus-visible{outline:2px solid var(--pencil-red);outline-offset:3px}
 </footer>
 
 <script src="/assets/site.js" defer></script>
-
-
 </body>
 </html>

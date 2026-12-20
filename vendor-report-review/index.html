@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent review of vendor SOC 2 and ISO 27001 reports · ctrls.report</title>
+<meta name="description" content="Independent review of a vendor's SOC 2 or ISO 27001 report: scope, exclusions, subservice organisations, exceptions, CUECs, period gaps, bridge letters and auditor credentials. A written conclusion and follow-up questions.">
+<meta name="theme-color" content="#10202E">
+<meta property="og:title" content="Independent review of vendor SOC 2 and ISO 27001 reports">
+<meta property="og:description" content="A vendor report is only useful if someone reads what it covers, what it excludes, and what it still leaves with you.">
+<meta property="og:site_name" content="ctrls.report">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ctrls.report/vendor-report-review/">
+<meta property="og:image" content="https://ctrls.report/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Making controls work: ISO 27001, SOC 2 and PCI DSS, run end to end and kept running">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Independent review of vendor SOC 2 and ISO 27001 reports">
+<meta name="twitter:description" content="What an independent review of a vendor SOC 2 or ISO 27001 report actually checks.">
+<meta name="twitter:image" content="https://ctrls.report/og.png">
+<link rel="canonical" href="https://ctrls.report/vendor-report-review/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/">ctrls<span>.report</span></a>
+    <nav aria-label="Primary">
+      <ul class="navlist">
+        <li><a class="nav" href="/#buy">Services</a></li>
+        <li><a class="nav" href="#checks">What is checked</a></li>
+        <li><a class="nav" href="#deliverable">What you get</a></li>
+        <li><a class="nav-cta" href="#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu__panel">
+        <a href="/#buy">Services</a>
+        <a href="#checks">What is checked</a>
+        <a href="#deliverable">What you get</a>
+        <a href="#contact">Get in touch</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Vendor assurance · independent review</p>
+    <h1>A vendor report is not a closed file</h1>
+    <p class="lede">Companies that rely on vendors are sent SOC 2 reports and ISO 27001 certificates, often with a request to file them and move on. A report is only useful if someone reads what it covers, what it excludes, and what it still leaves with you. I review the report independently and write down what it means for the buyer.</p>
+    <div class="btns">
+      <a class="btn" href="mailto:hello@ctrls.report?subject=Vendor%20report%20review">Ask for a review →</a>
+      <a class="btn btn--ghost" href="#checks">See what is checked</a>
+    </div>
+    <p class="tags">SOC 2 Type 1 and Type 2 · ISO 27001 certificates and reports · written for the company that received the report</p>
+  </div>
+</section>
+
+<section class="band" id="who-for">
+  <div class="band__inner">
+    <div class="ref"><b>A</b>Audience <span class="tick" aria-hidden="true">✓</span></div>
+    <div>
+      <h2 class="wide">Who this is for</h2>
+      <p class="lede mt-lg">This is for the company that depends on a vendor and has been given that vendor's SOC 2 or ISO 27001 report. Procurement filed it. Security skimmed the opinion. Nobody has yet said whether the report covers the service you actually use.</p>
+      <ul class="ticks">
+        <li><strong>You rely on a vendor</strong> for hosting, payments, identity, support, or another service that sits inside your own control environment.</li>
+        <li><strong>You have been sent a SOC 2 report or an ISO 27001 certificate</strong> and asked to treat it as evidence that the vendor is in good order.</li>
+        <li><strong>You need a conclusion you can act on,</strong> not a restatement of the vendor's marketing page.</li>
+      </ul>
+      <p class="note">The review is of the report you were given. It is not a substitute for the vendor's own audit, and it is not a certification of the vendor.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--paper" id="checks">
+  <div class="band__inner">
+    <div class="ref"><b>B</b>Checks <span class="tick" aria-hidden="true">✓</span></div>
+    <div>
+      <h2 class="wide">What the review checks</h2>
+      <p class="lede mt-lg">The opinion page is the last thing worth reading, not the first. The useful work is in the scope, the carve-outs, the exceptions, and the controls the report quietly hands back to you.</p>
+
+      <div class="checks">
+        <article>
+          <span class="num">01 · Scope</span>
+          <h3>Report scope, and what is excluded</h3>
+          <p>Which systems, locations, products and trust services criteria the report actually covers. A SOC 2 on one product does not cover the product you buy. An ISO 27001 certificate on a parent company does not automatically cover the subsidiary that hosts your data. Exclusions are read as carefully as inclusions.</p>
+        </article>
+        <article>
+          <span class="num">02 · Subservice organisations</span>
+          <h3>Who else is in the chain</h3>
+          <p>Vendors rarely run everything themselves. The report should name the subservice organisations that host, process or support the service. If a critical dependency is missing from that list, the report is describing a smaller system than the one you use.</p>
+        </article>
+        <article>
+          <span class="num">03 · Method</span>
+          <h3>Carve-out versus inclusive method</h3>
+          <p>Under the carve-out method, the subservice organisation's controls are left out of the vendor's report and you are expected to read that organisation's own report. Under the inclusive method, those controls are inside the vendor's report. The method changes what you still have to obtain, and from whom.</p>
+        </article>
+        <article>
+          <span class="num">04 · Exceptions</span>
+          <h3>Exceptions and deviations</h3>
+          <p>A clean-looking opinion can still sit on top of exceptions. Each deviation is read for what failed, how often, whether it was isolated or systemic, and whether the vendor's response actually addresses the control. An exception that touches the service you use is not a footnote.</p>
+        </article>
+        <article>
+          <span class="num">05 · Opinion</span>
+          <h3>Opinion qualifications</h3>
+          <p>Unqualified, qualified, adverse, or a disclaimer: the wording matters. A qualified opinion is not a pass with comments. The qualification is read against the criteria and the period, and against the service you rely on.</p>
+        </article>
+        <article>
+          <span class="num">06 · CUECs</span>
+          <h3>Complementary user entity controls</h3>
+          <p>SOC 2 reports list complementary user entity controls: the controls the customer must operate for the vendor's controls to work. If those CUECs are not in place on your side, the vendor's report does not close the risk. The review lists the CUECs that apply to you and whether they are realistic in your environment.</p>
+        </article>
+        <article>
+          <span class="num">07 · Period</span>
+          <h3>Period coverage and gaps between periods</h3>
+          <p>A Type 2 report covers a stated period. A Type 1 report is a point in time. An ISO 27001 certificate has its own cycle. The review checks whether the period matches the time you have been relying on the vendor, and whether there is a gap between the end of one report and the start of the next.</p>
+        </article>
+        <article>
+          <span class="num">08 · Bridge letters</span>
+          <h3>Bridge letters</h3>
+          <p>When the latest report has ended and the next one is not yet issued, vendors often send a bridge letter. A bridge letter is a management statement, not a new audit. The review checks what it covers, what it does not, and whether it is being used to paper over a period the auditor has not examined.</p>
+        </article>
+        <article>
+          <span class="num">09 · Auditor</span>
+          <h3>Auditor independence and credentials</h3>
+          <p>Who signed the report, whether they are independent of the vendor, and whether they are qualified to issue that opinion. A report from a firm you cannot identify, or from a party that also implemented the controls, is not the same evidence as a report from an independent auditor.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="deliverable">
+  <div class="band__inner">
+    <div class="ref"><b>C</b>Deliverable <span class="tick" aria-hidden="true">✓</span></div>
+    <div>
+      <h2 class="wide">A written conclusion you can act on</h2>
+      <p class="lede mt-lg">You get a written conclusion: what the report supports, what it does not, and what remains open. It includes follow-up questions for the vendor, so the next conversation is specific rather than a request to "send the latest SOC 2".</p>
+      <ul class="doc">
+        <li><b>01</b>What the report covers, and what it excludes</li>
+        <li><b>02</b>Subservice organisations, and whether carve-out or inclusive method was used</li>
+        <li><b>03</b>Exceptions, deviations and any qualification of the opinion</li>
+        <li><b>04</b>CUECs you still have to operate</li>
+        <li><b>05</b>Period coverage, gaps, and any bridge letter</li>
+        <li><b>06</b>Auditor independence and credentials</li>
+        <li><b>07</b>Follow-up questions for the vendor</li>
+      </ul>
+      <p class="note">The conclusion is written for the buyer. It does not invent comfort the report does not give.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--paper" id="contact">
+  <div class="band__inner">
+    <div class="ref"><b>D</b>Contact <span class="tick" aria-hidden="true">✓</span></div>
+    <div>
+      <h2 class="wide">Send the report, or describe what you were given</h2>
+      <p class="lede mt-lg">Tell me which vendor, which report, and what you need to decide. If a review is not the right next step, I will say so.</p>
+      <div class="cta">
+        <h3>Independent review of a vendor SOC 2 or ISO 27001 report</h3>
+        <p>Email a couple of lines. No form on this site, and nothing is collected until you write.</p>
+        <div class="btns">
+          <a class="btn" href="mailto:hello@ctrls.report?subject=Vendor%20report%20review">Email hello@ctrls.report →</a>
+          <a class="btn btn--ghost" href="/#buy">See the other services →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <div class="foot__brand">Making controls work<span>Vendor report review</span></div>
+    <a href="/#buy">Services</a>
+    <a href="/privileged-access/">Privileged access</a>
+    <a href="/segregation-of-duties/">Segregation of duties</a>
+    <a href="/#contact">Get in touch</a>
+    <a href="/privacy/">Privacy</a>
+    <div class="signoff">CISM · ISO 27001 · SOC 2 · PCI DSS · EMEA and US owned groups</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

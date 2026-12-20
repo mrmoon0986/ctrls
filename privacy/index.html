@@ -3,75 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · ctrls.report</title>
+<meta name="description" content="ctrls.report collects nothing: no forms, no analytics, no cookies. Pages, fonts and images are served from this site.">
+<meta name="theme-color" content="#10202E">
+<meta property="og:title" content="Privacy · ctrls.report">
+<meta property="og:description" content="This site collects nothing: no forms, no analytics, no cookies.">
+<meta property="og:site_name" content="ctrls.report">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ctrls.report/privacy/">
+<meta property="og:image" content="https://ctrls.report/og.png">
+<link rel="canonical" href="https://ctrls.report/privacy/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/fonts.css">
-<style>
-:root{--paper:#E5E8E9;--paper-2:#EEF0F1;--ink:#0F1A21;--slate:#66757E;--rule:#C3CBCE;--pencil:#2C6E49;--pencil-red:#9E2B1E;
-  --display:'Archivo',system-ui,sans-serif;--body:'Newsreader',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--maxw:1120px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-a:focus-visible{outline:2px solid var(--pencil-red);outline-offset:3px}
-.top{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:40;background:rgba(229,232,233,.94);backdrop-filter:blur(6px)}
-.top__in{max-width:var(--maxw);margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:26px}
-.brand{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--ink);text-decoration:none;margin-right:auto}
-.top a.nav{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--slate);text-decoration:none}
-.top a.nav:hover{color:var(--ink)}
-.page{max-width:720px;margin:0 auto;padding:72px 28px 96px}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);margin:0 0 20px}
-h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
-h1{font-size:clamp(36px,5.2vw,58px);max-width:16ch}
-h2{font-size:22px;letter-spacing:-.01em;line-height:1.2;margin:44px 0 12px}
-p{margin:0 0 16px;max-width:64ch}
-.lede{font-size:clamp(19px,1.5vw,22px);color:#22323C;margin-top:24px}
-.btn{display:inline-block;font-family:var(--display);font-weight:600;font-size:15px;text-decoration:none;padding:13px 22px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper-2);transition:background .18s,color .18s}
-.btn:hover{background:var(--pencil);border-color:var(--pencil)}
-.btn--ghost{background:transparent;color:var(--ink)}
-.btn--ghost:hover{background:var(--ink);color:var(--paper-2);border-color:var(--ink)}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.stamp{font-family:var(--mono);font-size:12.5px;color:var(--slate);border-top:1px solid var(--rule);padding-top:14px;margin-top:40px}
-.foot{border-top:1px solid var(--ink);background:var(--paper-2)}
-.foot__in{max-width:var(--maxw);margin:0 auto;padding:40px 28px;display:flex;flex-wrap:wrap;gap:26px;align-items:flex-end}
-.foot__brand{font-family:var(--display);font-weight:800;font-size:17px;margin-right:auto}
-.foot a{font-family:var(--mono);font-size:12.5px;color:var(--slate);text-decoration:none}
-.foot a:hover{color:var(--ink)}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}}
-</style>
-<title>Privacy · ctrls.report</title>
-<meta name="description" content="ctrls.report collects nothing: no forms, no analytics, no cookies.">
-<link rel="canonical" href="https://ctrls.report/privacy/">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="top">
   <div class="top__in">
-    <a class="brand" href="/">ctrls.report</a>
-    <a class="nav" href="/#contact">Get in touch →</a>
+    <a class="brand" href="/">ctrls<span>.report</span></a>
+    <nav aria-label="Primary">
+      <ul class="navlist">
+        <li><a class="nav" href="/#buy">Services</a></li>
+        <li><a class="nav" href="/vendor-report-review/">Vendor reports</a></li>
+        <li><a class="nav-cta" href="/#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu__panel">
+        <a href="/#buy">Services</a>
+        <a href="/vendor-report-review/">Vendor reports</a>
+        <a href="/#contact">Get in touch</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
+    </details>
   </div>
 </header>
-<main class="page">
+
+<main class="page" id="main">
   <p class="eyebrow">Privacy</p>
   <h1>This site collects nothing</h1>
   <p class="lede">No forms, no analytics, no cookies. Pages, fonts and images are all served from this site, with nothing loaded from Google or any other third party.</p>
+
+  <h2>Cookies and similar storage</h2>
+  <p>This site does not set cookies. It does not use localStorage, sessionStorage, or similar browser storage. There is no cookie banner because there are no cookies to accept or refuse. Cookie notice: ctrls.report stores nothing in your browser. Some pages load a small script from this site to mark sections as they come into view, and to close the mobile menu after a tap. That script stores nothing.</p>
 
   <h2>If you email</h2>
   <p>Writing to <a href="mailto:hello@ctrls.report">hello@ctrls.report</a> is ordinary email. Your address and what you write are used to reply to you and, if we go on to work together, to scope the engagement. Nothing is added to a mailing list. If you want your emails deleted, say so and they will be.</p>
 
   <h2>Hosting</h2>
-  <p>Like any web host, the provider that serves these pages may log technical data such as IP addresses to run and protect its service. I don't receive those logs.</p>
+  <p>The site is hosted on GitHub Pages. Like any web host, GitHub Pages may process technical data such as IP addresses to run and protect its service. I don't receive those logs.</p>
 
-  <p class="stamp">Last updated 23 November 2026</p>
+  <p class="stamp">Last updated 20 December 2026</p>
 </main>
+
 <footer class="foot">
   <div class="foot__in">
     <div class="foot__brand">Making controls work</div>
     <a href="/#buy">Services</a>
+    <a href="/vendor-report-review/">Vendor reports</a>
     <a href="/privileged-access/">Privileged access</a>
     <a href="/segregation-of-duties/">Segregation of duties</a>
     <a href="/privacy/">Privacy</a>
   </div>
 </footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
