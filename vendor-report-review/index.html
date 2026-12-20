@@ -169,13 +169,54 @@
     <div>
       <h2 class="wide">Send the report, or describe what you were given</h2>
       <p class="lede mt-lg">Tell me which vendor, which report, and what you need to decide. If a review is not the right next step, I will say so.</p>
-      <div class="cta">
-        <h3>Independent review of a vendor SOC 2 or ISO 27001 report</h3>
-        <p>Email a couple of lines. No form on this site, and nothing is collected until you write.</p>
-        <div class="btns">
-          <a class="btn" href="mailto:hello@ctrls.report?subject=Vendor%20report%20review">Email hello@ctrls.report →</a>
-          <a class="btn btn--ghost" href="/#buy">See the other services →</a>
+      <form class="enquiry" id="enquiry-vendor" novalidate>
+        <p class="enquiry__note" hidden></p>
+        <div class="hp" aria-hidden="true">
+          <label for="website-vendor">Website</label>
+          <input id="website-vendor" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
+        <input type="hidden" name="started" value="">
+        <div class="field" data-field="name">
+          <label for="name-vendor">Name</label>
+          <input id="name-vendor" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="name-vendor-error">
+          <p class="field-error" id="name-vendor-error" hidden></p>
+        </div>
+        <div class="field" data-field="email">
+          <label for="email-vendor">Work email</label>
+          <input id="email-vendor" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-vendor-error">
+          <p class="field-error" id="email-vendor-error" hidden></p>
+        </div>
+        <div class="field" data-field="company">
+          <label for="company-vendor">Company <span class="hint">(optional)</span></label>
+          <input id="company-vendor" name="company" type="text" autocomplete="organization" maxlength="160" aria-describedby="company-vendor-error">
+          <p class="field-error" id="company-vendor-error" hidden></p>
+        </div>
+        <div class="field" data-field="need">
+          <label for="need-vendor">What you need</label>
+          <select id="need-vendor" name="need" required aria-describedby="need-vendor-error">
+            <option value="">Choose one</option>
+            <option value="Certification">Certification</option>
+            <option value="Vendor report review" selected>Vendor report review</option>
+            <option value="Something else">Something else</option>
+          </select>
+          <p class="field-error" id="need-vendor-error" hidden></p>
+        </div>
+        <div class="field" data-field="message">
+          <label for="message-vendor">Short message</label>
+          <textarea id="message-vendor" name="message" maxlength="4000" required aria-describedby="message-vendor-error"></textarea>
+          <p class="field-error" id="message-vendor-error" hidden></p>
+        </div>
+        <div class="btns">
+          <button class="btn" type="submit">Send enquiry</button>
+          <a class="btn btn--ghost" href="mailto:hello@ctrls.report?subject=Vendor%20report%20review">Email hello@ctrls.report →</a>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <noscript>
+          <p class="enquiry__note">The form needs JavaScript. Email <a href="mailto:hello@ctrls.report">hello@ctrls.report</a> instead.</p>
+        </noscript>
+      </form>
+      <div class="btns">
+        <a class="btn btn--ghost" href="/#buy">See the other services →</a>
       </div>
     </div>
   </div>
@@ -194,6 +235,7 @@
   </div>
 </footer>
 
+<script src="/assets/contact-config.js" defer></script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

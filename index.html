@@ -397,9 +397,52 @@
     <div>
       <h2 class="wide">Not sure which one you need?</h2>
       <p class="lede mt-lg">Tell me the situation in a couple of lines. If it's not something I should be doing, I'll say so and point you somewhere better.</p>
-      <div class="btns">
-        <a class="btn" href="mailto:hello@ctrls.report?subject=Enquiry%20via%20ctrls.report">Email hello@ctrls.report →</a>
-      </div>
+      <form class="enquiry" id="enquiry-home" novalidate>
+        <p class="enquiry__note" hidden></p>
+        <div class="hp" aria-hidden="true">
+          <label for="website-home">Website</label>
+          <input id="website-home" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="started" value="">
+        <div class="field" data-field="name">
+          <label for="name-home">Name</label>
+          <input id="name-home" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="name-home-error">
+          <p class="field-error" id="name-home-error" hidden></p>
+        </div>
+        <div class="field" data-field="email">
+          <label for="email-home">Work email</label>
+          <input id="email-home" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-home-error">
+          <p class="field-error" id="email-home-error" hidden></p>
+        </div>
+        <div class="field" data-field="company">
+          <label for="company-home">Company <span class="hint">(optional)</span></label>
+          <input id="company-home" name="company" type="text" autocomplete="organization" maxlength="160" aria-describedby="company-home-error">
+          <p class="field-error" id="company-home-error" hidden></p>
+        </div>
+        <div class="field" data-field="need">
+          <label for="need-home">What you need</label>
+          <select id="need-home" name="need" required aria-describedby="need-home-error">
+            <option value="">Choose one</option>
+            <option value="Certification">Certification</option>
+            <option value="Vendor report review">Vendor report review</option>
+            <option value="Something else">Something else</option>
+          </select>
+          <p class="field-error" id="need-home-error" hidden></p>
+        </div>
+        <div class="field" data-field="message">
+          <label for="message-home">Short message</label>
+          <textarea id="message-home" name="message" maxlength="4000" required aria-describedby="message-home-error"></textarea>
+          <p class="field-error" id="message-home-error" hidden></p>
+        </div>
+        <div class="btns">
+          <button class="btn" type="submit">Send enquiry</button>
+          <a class="btn btn--ghost" href="mailto:hello@ctrls.report?subject=Enquiry%20via%20ctrls.report">Email hello@ctrls.report →</a>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <noscript>
+          <p class="enquiry__note">The form needs JavaScript. Email <a href="mailto:hello@ctrls.report">hello@ctrls.report</a> instead.</p>
+        </noscript>
+      </form>
       <p class="tags">Thirty minutes · no charge · no obligation</p>
     </div>
   </div>
@@ -419,6 +462,7 @@
   </div>
 </footer>
 
+<script src="/assets/contact-config.js" defer></script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
