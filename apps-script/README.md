@@ -1,6 +1,6 @@
 # Enquiry form receiver
 
-The site form posts to a Google Apps Script web app. That script emails the enquiry to `hello@ctrls.report` and sets Reply-To to the visitor's email. It does not store the submission.
+The site form posts to a Google Apps Script web app. That script emails the enquiry to the ctrls.report mailbox (`den@ctrls.report`; `hello@` is an alias of that mailbox) and sets Reply-To to the visitor's email. It does not store the submission.
 
 The web app is deployed. `assets/contact-config.js` holds the `/exec` URL. The form posts to that URL. The mailto link next to the form remains as a fallback if a send fails.
 
@@ -31,7 +31,7 @@ Do this in the Google account that should send the mail. For ctrls.report that i
 
 1. Open the deployed `/exec` URL in a browser. It should return `{"ok":true,"service":"ctrls.report enquiry"}`.
 2. Submit the form on the site with a real address you control.
-3. Confirm `hello@ctrls.report` receives the email, and that Reply goes to the visitor.
+3. Confirm the ctrls.report mailbox receives the email, and that Reply goes to the visitor.
 
 If you change `Code.gs` later, use **Deploy** → **Manage deployments** → edit the existing deployment → **New version**. The `/exec` URL stays the same.
 

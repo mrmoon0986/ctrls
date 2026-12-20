@@ -79,7 +79,7 @@
       }
     }else if(note){
       note.hidden=false;
-      note.textContent='The form sends the enquiry to hello@ctrls.report through Google. You can also email that address directly.';
+      note.textContent='The form sends the enquiry to the ctrls.report mailbox through Google. You can also email hello@ctrls.report directly.';
     }
 
     form.addEventListener('submit', function(event){

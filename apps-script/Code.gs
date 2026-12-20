@@ -1,13 +1,13 @@
 /**
  * ctrls.report enquiry receiver.
  *
- * Deploy as a web app. It emails the submission to hello@ctrls.report
+ * Deploy as a web app. It emails the submission to the ctrls.report mailbox
  * and does not write the enquiry to a spreadsheet, Drive, or any other store.
  *
  * Reply-To is the visitor's email so a reply goes back to them.
  */
 
-var TO = 'hello@ctrls.report';
+var TO = 'den@ctrls.report';
 var MAX = {
   name: 120,
   email: 200,
