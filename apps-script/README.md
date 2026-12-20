@@ -2,9 +2,7 @@
 
 The site form posts to a Google Apps Script web app. That script emails the enquiry to `hello@ctrls.report` and sets Reply-To to the visitor's email. It does not store the submission.
 
-The web app is **not deployed yet**. Do not invent a script URL. Leave `window.CTRLS_CONTACT_ENDPOINT` empty in `assets/contact-config.js` until you have a real `/exec` URL.
-
-While the endpoint is empty, the form does not post to Google. A completed form opens the visitor's email app, addressed to `hello@ctrls.report`. The mailto link next to the form still works.
+The web app is deployed. `assets/contact-config.js` holds the `/exec` URL. The form posts to that URL. The mailto link next to the form remains as a fallback if a send fails.
 
 ## Deploy the web app
 
