@@ -44,6 +44,7 @@ A compliance workspace is being built to keep controls, risks, policies, evidenc
 - [Vendor report review: what the review checks](https://ctrls.report/vendor-report-review/)
 - [Worked example: privileged access to production](https://ctrls.report/privileged-access/)
 - [Worked example: segregation of duties over production changes](https://ctrls.report/segregation-of-duties/)
+- [Questions and answers](https://ctrls.report/faq/)
 - [Privacy](https://ctrls.report/privacy/)
 
 ## Contact
