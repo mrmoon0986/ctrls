@@ -1,0 +1,10 @@
+# GitHub Pages publishes this repository from the branch root.
+# Jekyll is enabled so deployment notes in apps-script/ stay in git
+# without being copied onto the public site. The live enquiry form does
+# not load those files; it posts to the Apps Script URL in contact-config.js.
+include:
+  - .well-known
+  - _headers
+  - _redirects
+exclude:
+  - apps-script
